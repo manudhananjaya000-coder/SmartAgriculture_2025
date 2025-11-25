@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation Deck</title>
+    <style>
+        /* --- CSS STYLES --- */
+        body {
+            font-family: sans-serif;
+            background-color: #222; /* Dark Grey Background */
+            color: white;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* No scrolling */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container for the slides */
+        .slideshow-container {
+            width: 80%;
+            height: 80%;
+            position: relative;
+            background-color: #333; /* Slightly lighter grey for slide area */
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Hide all slides by default */
+        .slide {
+            display: none;
+            text-align: center;
+            width: 100%;
+            animation: fade 0.5s;
+        }
+
+        /* Animation for transition */
+        @keyframes fade {
+            from {opacity: 0.5} 
+            to {opacity: 1}
+        }
+
+        h1 { color: #4db8ff; font-size: 3rem; margin-bottom: 0.5em;}
+        h2 { color: #ffcc00; font-size: 2.5rem; }
+        p, li { font-size: 1.5rem; line-height: 1.6; color: #ddd; }
+        ul { text-align: left; display: inline-block; }
+
+        /* Navigation Buttons */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            padding: 16px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 28px;
+            transition: 0.3s;
+            user-select: none;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 5px;
+        }
+
+        .prev { left: 10px; }
+        .next { right: 10px; }
+
+        .prev:hover, .next:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        /* Slide Counter (Bottom Right) */
+        .numbertext {
+            color: #f2f2f2;
+            font-size: 14px;
+            padding: 12px;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slideshow-container">
+
+        <div class="slide" style="display: block;">
+            <h1>Welcome to the Presentation</h1>
+            <p>This is a standalone HTML Slide Deck.</p>
+            <p><small>Use Arrow Keys or Buttons to Navigate</small></p>
+        </div>
+
+        <div class="slide">
+            <h2>Topic Overview</h2>
+            <ul>
+                <li>Point One: Easy to use</li>
+                <li>Point Two: Fast loading</li>
+                <li>Point Three: Works offline</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Code Example</h2>
+            <div style="background: #111; padding: 20px; border-radius: 5px; display: inline-block; font-family: monospace;">
+                print("Hello World")
+            </div>
+        </div>
+
+        <div class="slide">
+            <h1>Thank You!</h1>
+            <p>End of Presentation.</p>
+        </div>
+
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+        <div class="numbertext" id="slide-number">1 / 4</div>
+
+    </div>
+
+    <script>
+        // Start index at 1
+        let slideIndex = 1;
+        
+        // Wait for page to load, then run showSlides
+        document.addEventListener("DOMContentLoaded", function() {
+            showSlides(slideIndex);
+        });
+
+        // Next/previous controls
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+
+// Main Logic
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("slide");
+            let numberText = document.getElementById("slide-number");
+            
+            // Loop logic
+            if (n > slides.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = slides.length}
+            
+            // Hide all slides
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            
+            // Show the active slide
+            slides[slideIndex - 1].style.display = "block";  
+            
+            // Update the counter text
+            if(numberText) {
+                numberText.innerHTML = slideIndex + " / " + slides.length;
+            }
+        }
+
+        // Keyboard controls
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "ArrowRight") {
+                plusSlides(1);
+            } else if (event.key === "ArrowLeft") {
+                plusSlides(-1);
+            }
+        });
+    </script>
+
+</body>
+</html>
